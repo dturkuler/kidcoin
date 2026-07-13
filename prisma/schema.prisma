@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("parent")
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  familyId      String?
+  family        Family?      @relation(fields: [familyId], references: [id])
+  tasksCreated  Task[]       @relation("TaskCreator")
+  tasksAssigned Task[]       @relation("TaskAssignee")
+  transactions  Transaction[]
+  achievements  Achievement[]
+  redemptions   Redemption[]
+}
+
+model Family {
+  id         String   @id @default(cuid())
+  name       String?
+  inviteCode String?  @unique
+  createdAt  DateTime @default(now())
+  members    User[]
+  rewards    Reward[]
+}
+
+model Task {
+  id           String    @id @default(cuid())
+  title        String
+  description  String?
+  rewardAmount Float     @default(0)
+  isPaid       Boolean   @default(true)
+  periodType   String    @default("once")
+  deadline     DateTime?
+  penaltyRate  Float     @default(0.5)
+  status       String    @default("pending")
+  photoUrl     String?
+  submittedAt  DateTime?
+  reviewedAt   DateTime?
+  reviewNote   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  createdById String
+  createdBy   User  @relation("TaskCreator", fields: [createdById], references: [id])
+  assigneeId  String
+  assignee    User  @relation("TaskAssignee", fields: [assigneeId], references: [id])
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  amount    Float    @default(0)
+  type      String   @default("earned")
+  note      String?
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+model Reward {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  cost        Float
+  emoji       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  familyId    String
+  family      Family       @relation(fields: [familyId], references: [id])
+  redemptions Redemption[]
+}
+
+model Redemption {
+  id         String    @id @default(cuid())
+  status     String    @default("pending")
+  note       String?
+  createdAt  DateTime  @default(now())
+  reviewedAt DateTime?
+
+  childId  String
+  child    User   @relation(fields: [childId], references: [id])
+  rewardId String
+  reward   Reward @relation(fields: [rewardId], references: [id])
+}
+
+model Achievement {
+  id        String   @id @default(cuid())
+  type      String
+  label     String
+  emoji     String?
+  awardedAt DateTime @default(now())
+
+  childId String
+  child   User   @relation(fields: [childId], references: [id])
+}

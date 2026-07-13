@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kidcoin — Çocuk Panosu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .gradient-brand { background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899); }
+    .streak-badge { box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
+  </style>
+</head>
+<body class="bg-violet-50">
+  <!-- Top bar -->
+  <div class="gradient-brand text-white p-4 pt-6 pb-8 rounded-b-3xl">
+    <div class="flex justify-between items-center mb-4">
+      <div>
+        <p class="text-white/70 text-sm">Hoş geldin 👋</p>
+        <h1 class="text-xl font-bold">Efe</h1>
+      </div>
+      <div class="flex gap-2">
+        <span class="bg-white/20 px-3 py-1 rounded-full text-sm flex items-center gap-1">🔥 7</span>
+        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">⭐ 3</span>
+      </div>
+    </div>
+    <!-- Balance card -->
+    <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 flex justify-between items-center">
+      <div>
+        <p class="text-white/70 text-xs">Bakiyen</p>
+        <p class="text-3xl font-bold">₺85</p>
+      </div>
+      <button class="bg-white text-violet-600 px-4 py-2 rounded-xl font-semibold text-sm">
+        Harca 🎮
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick stats -->
+  <div class="grid grid-cols-3 gap-3 -mt-4 px-4">
+    <div class="bg-white rounded-2xl p-3 shadow-sm text-center">
+      <p class="text-2xl">📋</p>
+      <p class="text-xs text-gray-500">Bekleyen</p>
+      <p class="text-lg font-bold text-gray-800">3</p>
+    </div>
+    <div class="bg-white rounded-2xl p-3 shadow-sm text-center">
+      <p class="text-2xl">🏆</p>
+      <p class="text-xs text-gray-500">Bu Hafta</p>
+      <p class="text-lg font-bold text-gray-800">12</p>
+    </div>
+    <div class="bg-white rounded-2xl p-3 shadow-sm text-center relative">
+      <p class="text-2xl">🔥</p>
+      <p class="text-xs text-gray-500">Seri</p>
+      <p class="text-lg font-bold text-amber-500">7</p>
+    </div>
+  </div>
+
+  <!-- Tasks today -->
+  <div class="px-4 mt-5">
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="font-bold text-gray-800">Bugünkü Görevler</h2>
+      <span class="text-violet-500 text-sm font-medium">Tümü →</span>
+    </div>
+
+    <div class="space-y-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center gap-3">
+        <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-xl">🛏️</div>
+        <div class="flex-1">
+          <p class="font-semibold text-gray-800">Odanı Topla</p>
+          <p class="text-xs text-gray-400">Kalan: 4 saat</p>
+        </div>
+        <div class="text-right">
+          <p class="font-bold text-emerald-600">+₺10</p>
+          <span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded-full">Ödüllü</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center gap-3">
+        <div class="w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-xl">🦷</div>
+        <div class="flex-1">
+          <p class="font-semibold text-gray-800">Diş Fırçala</p>
+          <p class="text-xs text-gray-400">Günlük · Kalan: 2 saat</p>
+        </div>
+        <div class="text-right">
+          <p class="font-bold text-sky-600">+₺5</p>
+          <span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded-full">Ödüllü</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center gap-3 opacity-60">
+        <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-xl">🧹</div>
+        <div class="flex-1">
+          <p class="font-semibold text-gray-800">Süpürge Çek</p>
+          <p class="text-xs text-red-400">⏰ Süre doldu!</p>
+        </div>
+        <div class="text-right">
+          <p class="font-bold text-gray-400">+₺5</p>
+          <span class="bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full">Gecikti</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Badges -->
+  <div class="px-4 mt-5 pb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Rozetlerim</h2>
+    <div class="flex gap-3">
+      <div class="bg-amber-100 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-sm">⭐</div>
+      <div class="bg-amber-100 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-sm">🔥</div>
+      <div class="bg-amber-100 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-sm">🏆</div>
+      <div class="bg-gray-100 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-sm opacity-40">🌅</div>
+      <div class="bg-gray-100 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-sm opacity-40">👑</div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-4 py-2 flex justify-around">
+    <button class="flex flex-col items-center text-violet-600">
+      <span class="text-xl">🏠</span>
+      <span class="text-xs font-medium">Pano</span>
+    </button>
+    <button class="flex flex-col items-center text-gray-400">
+      <span class="text-xl">📋</span>
+      <span class="text-xs">Görevler</span>
+    </button>
+    <button class="flex flex-col items-center text-gray-400">
+      <span class="text-xl">🪙</span>
+      <span class="text-xs">Bakiye</span>
+    </button>
+    <button class="flex flex-col items-center text-gray-400">
+      <span class="text-xl">🎁</span>
+      <span class="text-xs">Ödüller</span>
+    </button>
+  </div>
+  <div class="h-16"></div>
+</body>
+</html>
